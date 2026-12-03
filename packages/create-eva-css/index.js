@@ -96,17 +96,17 @@ function generatePackageJson(projectName, packageManager) {
     private: true,
     type: 'module',
     scripts: {
-      build: 'sass styles/main.scss:styles/main.css',
-      'build:watch': 'sass --watch styles/main.scss:styles/main.css',
-      'build:purge': 'sass styles/main.scss:styles/main.css && eva-purge --css styles/main.css --content "**/*.html"',
+      build: 'sass --load-path=node_modules styles/main.scss:styles/main.css',
+      'build:watch': 'sass --watch --load-path=node_modules styles/main.scss:styles/main.css',
+      'build:purge': 'sass --load-path=node_modules styles/main.scss:styles/main.css && eva-purge --css styles/main.css --content "**/*.html"',
       dev: 'npm run build:watch'
     },
     dependencies: {
-      'eva-css-fluid': '^1.0.4'
+      'eva-css-fluid': '^2.6.0'
     },
     devDependencies: {
       'sass': '^1.77.0',
-      'eva-css-purge': '^1.0.4'
+      'eva-css-purge': '^2.4.0'
     }
   };
 }
@@ -146,7 +146,7 @@ module.exports = {
 function generateScss(preset) {
   if (preset === 'minimal') {
     return `// EVA CSS - Variables Only Mode
-@use 'eva-css-fluid/variables';
+@use 'eva-css-fluid/src/variables';
 
 // Your custom styles here
 body {
@@ -669,7 +669,7 @@ async function createProject(projectName, options = {}) {
         const installCmd = packageManager === 'yarn' ? 'yarn' : `${packageManager} install`;
         execSync(installCmd, { cwd: targetDir, stdio: 'inherit' });
         success('Dependencies installed');
-      } catch (error) {
+      } catch (installError) {
         error('Failed to install dependencies');
         log('   You can install them manually later');
       }
