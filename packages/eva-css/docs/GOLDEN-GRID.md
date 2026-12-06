@@ -75,14 +75,19 @@ des utilitaires, ni du système de gradients. `variables.scss` ne charge pas le
 module, la configuration directe est donc disponible.
 
 ```scss
-@use 'eva-css-fluid/variables';
-@use 'eva-css-fluid/golden-grid' with (
+@use 'eva-css-fluid/src/variables';
+@use 'eva-css-fluid/src/golden-grid' with (
   $max: 1280px,
   $breakpoint: 48rem,
   $prefix: 'gg-',
   $rules: true
 );
 ```
+
+Ces chemins se compilent avec `sass --load-path=node_modules`, qui ne lit pas
+les `exports` du paquet. Avec l'importeur de paquets Node de Sass
+(`sass --pkg-importer=node`, Sass 1.71+), les noms courts fonctionnent :
+`@use 'pkg:eva-css-fluid/variables'` et `@use 'pkg:eva-css-fluid/golden-grid'`.
 
 ### Sans Sass
 

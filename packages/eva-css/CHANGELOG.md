@@ -2,6 +2,23 @@
 
 All notable changes to this package are documented here.
 
+## [Unreleased]
+
+### Fixed
+- **`@use 'pkg:eva-css-fluid/golden-grid'` échouait** avec l'importeur de paquets
+  Node de Sass (`--pkg-importer=node`) : les exports `./golden-grid` et
+  `./golden-grid.css` répondaient tous deux, et Sass refusait de choisir.
+  L'export `./golden-grid.css` est retiré.
+- Nouvel export `./dist/*` : les feuilles compilées (`eva.css`,
+  `golden-grid.css` et leurs `.min.css`) sont importables depuis un bundler JS,
+  sous les chemins `eva-css-fluid/dist/…` que la doc montre déjà.
+- Doc : les imports Sass montrés pour le composant isolé (`docs/GOLDEN-GRID.md`)
+  et la compilation (`README.md`) échouaient avec `--load-path`. Chemins corrigés.
+
+### Breaking (mineur)
+- `import 'eva-css-fluid/golden-grid.css'` ne résout plus : remplacer par
+  `import 'eva-css-fluid/dist/golden-grid.css'`.
+
 ## [2.6.0] — 2026-09-03
 
 ### Added

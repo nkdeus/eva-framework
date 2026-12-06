@@ -36,8 +36,8 @@
                                           "style":  "./dist/golden-grid.css",
                                           "default":  "./src/golden-grid.scss"
                                       },
-                    "./golden-grid.css":  "./dist/golden-grid.css",
                     "./src/*":  "./src/*.scss",
+                    "./dist/*":  "./dist/*",
                     "./package.json":  "./package.json"
                 },
     "files":  [
