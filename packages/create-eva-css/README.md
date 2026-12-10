@@ -76,8 +76,8 @@ The scaffolded project includes these npm scripts:
 
 ```json
 {
-  "build": "sass styles/main.scss:styles/main.css",
-  "build:watch": "sass --watch styles/main.scss:styles/main.css",
+  "build": "sass --load-path=node_modules styles/main.scss:styles/main.css",
+  "build:watch": "sass --watch --load-path=node_modules styles/main.scss:styles/main.css",
   "build:purge": "sass ... && eva-purge ...",
   "dev": "npm run build:watch"
 }

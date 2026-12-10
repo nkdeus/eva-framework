@@ -144,7 +144,7 @@ This scaffolds a complete EVA CSS project with:
 
 ### Using SCSS with Default Configuration
 
-**Simple import** (Sass automatically finds the package in node_modules):
+**Simple import:**
 
 ```scss
 @use 'eva-css-fluid';
@@ -156,15 +156,13 @@ This scaffolds a complete EVA CSS project with:
 @use 'eva-css-fluid/src' as *;
 ```
 
-**Compilation** (no --load-path needed!):
+**Compilation** — Sass does not look in `node_modules` by default, so pass `--load-path`:
 
 ```bash
-# Simple - Sass finds the package automatically
-npx sass styles/main.scss:styles/main.css
-
-# Or with older Sass versions
 npx sass --load-path=node_modules styles/main.scss:styles/main.css
 ```
+
+Without it, Sass stops with `Can't find stylesheet to import`.
 
 ### Using SCSS with Custom Configuration
 
@@ -567,6 +565,26 @@ EVA CSS provides multiple entry points for different use cases:
 - **Core** (`eva-css-fluid/core`): Foundation + custom utilities
 - **Colors** (`eva-css-fluid/colors`): Adding EVA colors to existing projects
 - **Golden grid** (`eva-css-fluid/golden-grid`): Page grid in golden sections — see [Golden Grid](#-golden-grid-opt-in)
+
+**How the sub-paths resolve:** `eva-css-fluid/variables`, `/core`, `/colors` and `/golden-grid` are package `exports`. `--load-path=node_modules` does not read `exports`, so with it use the file paths under `src/`:
+
+| Entry point | With `--load-path=node_modules` |
+|---|---|
+| `eva-css-fluid` | `@use 'eva-css-fluid';` |
+| `eva-css-fluid/variables` | `@use 'eva-css-fluid/src/variables';` |
+| `eva-css-fluid/core` | `@use 'eva-css-fluid/src/core';` |
+| `eva-css-fluid/colors` | `@use 'eva-css-fluid/src/colors-only';` |
+| `eva-css-fluid/golden-grid` | `@use 'eva-css-fluid/src/golden-grid';` |
+
+To use the short names, compile with Sass's Node package importer (Sass 1.71+) and prefix them with `pkg:`:
+
+```bash
+npx sass --pkg-importer=node styles/main.scss:styles/main.css
+```
+
+```scss
+@use 'pkg:eva-css-fluid/variables';
+```
 
 ### Debug Mode
 
@@ -1020,7 +1038,7 @@ Error: Can't find stylesheet to import.
 
 **Solutions:**
 
-1. **Add load-path** if using older Sass:
+1. **Add load-path** (Sass does not search `node_modules` on its own):
    ```bash
    npx sass --load-path=node_modules styles/main.scss dist/main.css
    ```
